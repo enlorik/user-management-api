@@ -275,8 +275,8 @@
     <nav class="side-nav">
       <a class="active"><span class="ic">▦</span>Dashboard</a>
       <a><span class="ic">👤</span>Users<span class="badge" id="userCountBadge">—</span></a>
-      <a><span class="ic">✦</span>AI Summary</a>
-      <a><span class="ic">♥</span>Health</a>
+      <a><span class="ic">✦</span>AI Summary<span class="badge" id="navAiBadge">—</span></a>
+      <a><span class="ic">♥</span>Health<span class="badge" id="navHealthBadge"><span class="dot" id="navHealthDot"></span></span></a>
     </nav>
 
     <div class="qt-head"><span>Quick tools</span></div>
@@ -707,6 +707,11 @@
     dot.className = 'dot ' + (allUp ? 'up' : 'down');
     text.textContent = allUp ? 'All up' : (!appUp && !dbUp ? 'App+DB down' : (!appUp ? 'App down' : 'DB down'));
     wrap.className = 'qt-sub ' + (allUp ? 'ok' : 'bad');
+
+    // Mirror the same real up/down signal inline in the sidebar nav list,
+    // not just in the Quick tools tile below - same data, same meaning.
+    const navDot = document.getElementById('navHealthDot');
+    if (navDot) navDot.className = 'dot ' + (allUp ? 'up' : 'down');
   }
 
   async function loadHealthData() {
@@ -777,10 +782,20 @@
       wrap.textContent = issues === 0 ? '0 issues' : `${issues} issue${issues===1?'':'s'}`;
       wrap.title = 'Errors + warnings in the last 30 minutes';
       wrap.className = 'qt-sub ' + (issues === 0 ? 'ok' : 'bad');
+
+      // Mirror the same real issue count inline in the sidebar nav list,
+      // not just in the Quick tools tile below - same data, same meaning.
+      const navBadge = document.getElementById('navAiBadge');
+      if (navBadge) {
+        navBadge.textContent = issues;
+        navBadge.title = 'Errors + warnings in the last 30 minutes';
+      }
     } catch (err) {
       console.error('Error loading AI summary tile stat:', err);
       wrap.textContent = '—';
       wrap.className = 'qt-sub';
+      const navBadge = document.getElementById('navAiBadge');
+      if (navBadge) navBadge.textContent = '—';
     }
   }
 
