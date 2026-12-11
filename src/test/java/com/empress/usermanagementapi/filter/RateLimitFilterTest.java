@@ -1,6 +1,7 @@
 package com.empress.usermanagementapi.filter;
 
 import com.empress.usermanagementapi.config.RateLimitConfig;
+import com.empress.usermanagementapi.service.RateLimitTrackingService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -30,9 +31,11 @@ import static org.mockito.Mockito.*;
 class RateLimitFilterTest {
 
     private RateLimitFilter rateLimitFilter;
-    
+
     private RateLimitConfig rateLimitConfig;
-    
+
+    private RateLimitTrackingService rateLimitTrackingService;
+
     @Mock
     private HttpServletRequest request;
     
@@ -47,8 +50,9 @@ class RateLimitFilterTest {
     @BeforeEach
     void setUp() throws Exception {
         rateLimitConfig = new RateLimitConfig();
-        rateLimitFilter = new RateLimitFilter(rateLimitConfig);
-        
+        rateLimitTrackingService = new RateLimitTrackingService();
+        rateLimitFilter = new RateLimitFilter(rateLimitConfig, rateLimitTrackingService);
+
         responseWriter = new StringWriter();
     }
     
@@ -69,8 +73,9 @@ class RateLimitFilterTest {
         // Verify: All 10 requests should pass through
         verify(filterChain, times(10)).doFilter(request, response);
         verify(response, never()).setStatus(429);
+        assertEquals(0, rateLimitTrackingService.countTripsSince(java.time.Instant.now().minusSeconds(60)));
     }
-    
+
     /**
      * Test that requests exceeding the rate limit are rejected with HTTP 429.
      */
@@ -95,8 +100,11 @@ class RateLimitFilterTest {
         String responseContent = responseWriter.toString();
         assertTrue(responseContent.contains("Rate limit exceeded"));
         assertTrue(responseContent.contains("retryAfter"));
+
+        // Verify the trip was recorded for the dashboard's rate-limit stats
+        assertEquals(1, rateLimitTrackingService.countTripsSince(java.time.Instant.now().minusSeconds(60)));
     }
-    
+
     /**
      * Test that different IPs have separate rate limit buckets.
      */

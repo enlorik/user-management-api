@@ -1,6 +1,7 @@
 package com.empress.usermanagementapi.filter;
 
 import com.empress.usermanagementapi.config.RateLimitConfig;
+import com.empress.usermanagementapi.service.RateLimitTrackingService;
 import io.github.bucket4j.Bucket;
 import io.github.bucket4j.ConsumptionProbe;
 import jakarta.servlet.*;
@@ -37,9 +38,11 @@ public class RateLimitFilter implements Filter {
     private static final int HTTP_TOO_MANY_REQUESTS = 429;
     
     private final RateLimitConfig rateLimitConfig;
-    
-    public RateLimitFilter(RateLimitConfig rateLimitConfig) {
+    private final RateLimitTrackingService rateLimitTrackingService;
+
+    public RateLimitFilter(RateLimitConfig rateLimitConfig, RateLimitTrackingService rateLimitTrackingService) {
         this.rateLimitConfig = rateLimitConfig;
+        this.rateLimitTrackingService = rateLimitTrackingService;
     }
     
     @Override
@@ -90,9 +93,10 @@ public class RateLimitFilter implements Filter {
             } else {
                 // Rate limit exceeded - try to send error response
                 long waitForRefill = probe.getNanosToWaitForRefill() / 1_000_000_000;
-                logger.warn("Rate limit exceeded for IP {} on {}: retry after {} seconds", 
+                logger.warn("Rate limit exceeded for IP {} on {}: retry after {} seconds",
                     clientIp, path, waitForRefill);
-                
+                rateLimitTrackingService.recordTrip(path);
+
                 try {
                     response.setStatus(HTTP_TOO_MANY_REQUESTS);
                     response.setHeader("Retry-After", String.valueOf(waitForRefill));
