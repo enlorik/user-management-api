@@ -168,6 +168,12 @@
     .mini-badges{ display:flex; gap:5px; flex-wrap:wrap; margin-top:5px; }
     .mini-badges span{ font-size:9px; font-weight:700; padding:3px 8px; border-radius:99px; background:var(--violet-bg); color:var(--violet); }
     .mini-results-text{ font-size:10.5px; line-height:1.55; color:var(--text); margin:8px 0; }
+    .mini-results-text p{ margin:0 0 8px; }
+    .mini-results-text p:last-child{ margin-bottom:0; }
+    .mini-results-text h5{ margin:10px 0 3px; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+    .mini-results-text h5:first-child{ margin-top:0; }
+    .mini-results-text ul{ margin:3px 0 8px; padding-left:16px; }
+    .mini-results-text li{ margin-bottom:2px; }
     .mini-issues{ margin:5px 0 0; padding-left:16px; font-size:10.5px; color:var(--text); line-height:1.6; }
 
     .health-list{ display:flex; flex-direction:column; gap:9px; }
@@ -395,7 +401,7 @@
         </div>
         <div class="mini-results-row">Log levels</div>
         <div id="logLevels" class="mini-badges"></div>
-        <p class="mini-results-text" id="summaryText">Loading...</p>
+        <div class="mini-results-text" id="summaryText">Loading...</div>
         <div id="actionTypesSection" class="hidden">
           <div class="mini-results-row">Action types</div>
           <div id="actionTypes" class="mini-badges"></div>
@@ -859,6 +865,48 @@
     render();
   })();
 
+  // The backend's "summary" field is a single string: either the rule-based
+  // fallback (blank-line-separated "Header:\n- bullet" blocks) or freeform
+  // prose from the AI path. Render the former as real headings + <ul>
+  // lists, and the latter as clean paragraphs - never as one flat blob.
+  function isBulletLine(line) {
+    return /^[-•]\s+/.test(line) || /^\d+\.\s+/.test(line);
+  }
+
+  function renderSummaryText(container, text) {
+    container.innerHTML = '';
+    if (!text) {
+      container.textContent = 'No summary available.';
+      return;
+    }
+
+    text.trim().split(/\n\s*\n+/).forEach(block => {
+      const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return;
+
+      const [header, ...rest] = lines;
+      const isHeading = header.endsWith(':') && rest.length > 0 && rest.every(isBulletLine);
+
+      if (isHeading) {
+        const h = document.createElement('h5');
+        h.textContent = header.slice(0, -1);
+        container.appendChild(h);
+
+        const ul = document.createElement('ul');
+        rest.forEach(line => {
+          const li = document.createElement('li');
+          li.textContent = line.replace(/^[-•]\s+|^\d+\.\s+/, '');
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
+      } else {
+        const p = document.createElement('p');
+        p.textContent = lines.join(' ');
+        container.appendChild(p);
+      }
+    });
+  }
+
   // AI Summary: fetches and renders the summary panel for a given range/filter
   // set. Shared by the "Generate Summary" button and by clicking the AI
   // Summary nav link (which runs it for a default recent window).
@@ -890,7 +938,7 @@
         logLevelsEl.textContent = 'No data';
       }
 
-      document.getElementById('summaryText').textContent = response.summary || 'No summary available.';
+      renderSummaryText(document.getElementById('summaryText'), response.summary);
 
       const actionTypesEl = document.getElementById('actionTypes');
       const actionTypesSection = document.getElementById('actionTypesSection');

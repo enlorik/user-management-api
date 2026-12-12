@@ -3,6 +3,7 @@ package com.empress.usermanagementapi.service;
 import com.empress.usermanagementapi.dto.LogEntry;
 import com.empress.usermanagementapi.dto.LogSummaryResponse;
 import com.openai.client.OpenAIClient;
+import com.openai.models.ChatModel;
 import com.openai.models.chat.completions.ChatCompletion;
 import com.openai.models.chat.completions.ChatCompletionCreateParams;
 import com.openai.models.chat.completions.ChatCompletionMessageParam;
@@ -253,7 +254,7 @@ public class LogSummarizerService {
             );
             
             ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-                    .model("gpt-3.5-turbo")
+                    .model(ChatModel.GPT_4O_MINI)
                     .addMessage(userMessage)
                     .maxTokens(200)
                     .temperature(0.5)

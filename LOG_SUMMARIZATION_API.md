@@ -155,12 +155,12 @@ This endpoint now includes **OpenAI-powered log summarization** for intelligent 
 
 ### How AI Integration Works
 
-The application uses OpenAI's GPT-3.5-turbo model to generate intelligent summaries when configured:
+The application uses OpenAI's GPT-4o-mini model to generate intelligent summaries when configured:
 
 1. **Configuration**: Set the `OPENAI_API_KEY` environment variable
 2. **Smart Fallback**: If the API key is not set or OpenAI is unavailable, the system automatically falls back to rule-based summarization
 3. **Secure**: API keys are never exposed in code or logs
-4. **Cost-Effective**: Uses GPT-3.5-turbo for optimal cost/performance balance
+4. **Cost-Effective**: Uses GPT-4o-mini for optimal cost/performance balance
 
 ### Setup Instructions
 
@@ -211,7 +211,7 @@ mvn spring-boot:run
 
 ### Benefits of AI-Powered Summaries
 
-- **Contextual Understanding**: GPT-3.5-turbo understands the relationships between different log events
+- **Contextual Understanding**: GPT-4o-mini understands the relationships between different log events
 - **Actionable Insights**: Provides specific recommendations based on the log data
 - **Natural Language**: Summaries are written in clear, professional language
 - **Pattern Recognition**: Identifies complex patterns that rule-based systems might miss
@@ -248,7 +248,7 @@ The integration includes robust error handling:
 
 ### Cost Considerations
 
-- **GPT-3.5-turbo pricing**: ~$0.002 per 1K tokens
+- **GPT-4o-mini pricing**: ~$0.002 per 1K tokens
 - **Typical request**: 200-500 tokens (prompt) + 200-300 tokens (response) = ~$0.001-0.002 per summary
 - **Optimization**: Summaries are limited to 500 tokens to control costs
 - **Free tier**: Not available for API usage; requires paid account
