@@ -3,6 +3,7 @@ package com.empress.usermanagementapi.controller;
 import com.empress.usermanagementapi.model.RegistrationRequest;
 import com.empress.usermanagementapi.service.EmailService;
 import com.empress.usermanagementapi.service.EmailVerificationService;
+import com.empress.usermanagementapi.service.RateLimitTrackingService;
 import com.empress.usermanagementapi.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +35,9 @@ class RegistrationControllerTest {
     
     @MockBean
     private com.empress.usermanagementapi.config.RateLimitConfig rateLimitConfig;
+
+    @MockBean
+    private RateLimitTrackingService rateLimitTrackingService;
 
     @Test
     void testRegisterWithValidInput() throws Exception {
