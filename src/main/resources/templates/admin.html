@@ -50,12 +50,12 @@
     .ws-label{ font-size:9.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-weight:700; margin:4px 0 8px; }
     nav.side-nav{ display:flex; flex-direction:column; gap:3px; }
     nav.side-nav a{ display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:10px; text-decoration:none; color:var(--muted); font-size:12.5px; font-weight:600; cursor:pointer; }
-    nav.side-nav a .ic{ font-size:14px; width:16px; text-align:center; color:var(--muted); }
+    nav.side-nav a .ic{ font-size:14px; width:16px; text-align:center; color:var(--muted); -webkit-text-fill-color:var(--muted); }
     nav.side-nav a .badge{ margin-left:auto; font-size:10.5px; color:var(--violet); font-weight:800; }
     nav.side-nav a.has-notice{ color:var(--violet); }
-    nav.side-nav a.has-notice .ic{ color:var(--violet); }
+    nav.side-nav a.has-notice .ic{ color:var(--violet); -webkit-text-fill-color:var(--violet); }
     nav.side-nav a.active{ background:#ffffff; color:var(--text); box-shadow:0 2px 8px rgba(0,0,0,.06); }
-    nav.side-nav a.active .ic{ color:#000; }
+    nav.side-nav a.active .ic{ color:#000; -webkit-text-fill-color:#000; }
     .status-card{ margin-top:16px; background:#ffffff; border:1px solid var(--line); border-radius:16px; padding:14px; }
     .status-card .hd{ display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
     .status-card .hd span:first-child{ font-size:12px; font-weight:700; }
@@ -77,13 +77,19 @@
 
     .hero-frame{ flex:none; }
     .hero{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 20px; display:flex; flex-direction:column; gap:11px; }
-    .hero .hero-row1{ display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .hero .hero-row1{ display:flex; align-items:flex-start; gap:12px; }
+    .hero .ov-badge{ width:34px; height:34px; border-radius:10px; flex:none; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; transition:background .25s ease, color .25s ease; }
+    .hero .ov-badge.checking{ background:var(--line); color:var(--muted); }
+    .hero .ov-badge.ok{ background:var(--mint-bg); color:var(--mint); }
+    .hero .ov-badge.warn{ background:var(--pink-bg); color:var(--pink); }
     .hero .eyebrow{ font-size:9px; font-weight:800; color:var(--violet); text-transform:uppercase; letter-spacing:.07em; margin-bottom:2px; }
     .hero h2{ font-size:14.5px; font-weight:700; margin:0; }
-    .hero .bar-row{ display:flex; align-items:center; gap:10px; }
-    .hero .bar-track{ flex:1; max-width:260px; height:5px; border-radius:99px; background:#d9d2f0; overflow:hidden; }
-    .hero .bar-fill{ height:100%; background:var(--violet); border-radius:99px; transition:width .4s ease; }
-    .hero .bar-row .pct{ font-size:11px; font-weight:700; color:var(--violet); white-space:nowrap; }
+    .hero .ov-sub{ font-size:10.5px; color:var(--muted); margin-top:3px; }
+    .hero .ov-feed{ list-style:none; margin:0; padding:10px 0 0; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:6px; }
+    .hero .ov-feed li{ font-size:11px; color:var(--text); line-height:1.4; padding-left:14px; position:relative; }
+    .hero .ov-feed li::before{ content:''; position:absolute; left:0; top:6px; width:5px; height:5px; border-radius:50%; background:var(--pink); }
+    .hero .ov-feed li.empty{ color:var(--muted); padding-left:0; }
+    .hero .ov-feed li.empty::before{ display:none; }
 
     .stat-row{ flex:none; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
     .stat-tile{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 14px; display:flex; align-items:center; gap:10px; }
@@ -106,11 +112,13 @@
     table.u-table td{ padding:9px 8px; border-top:1px solid var(--line); vertical-align:middle; overflow-wrap:anywhere; }
     .u-cell{ display:flex; align-items:center; gap:10px; }
     .u-ava{ width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:700; color:#fff; flex:none; }
-    .reveal-lnk{ color:var(--violet); font-size:10px; cursor:pointer; font-weight:700; background:none; border:none; padding:0; font-family:inherit; }
     .role-badge{ font-size:9px; font-weight:700; padding:3px 8px; border-radius:99px; text-transform:uppercase; letter-spacing:.03em; }
     .role-admin{ background:var(--role-admin-bg); color:var(--role-admin-fg); }
     .role-user{ background:var(--role-user-bg); color:var(--role-user-fg); }
-    .icon-btn{ width:22px; height:22px; border-radius:8px; border:1px solid var(--line); background:#fdfcff; display:inline-flex; align-items:center; justify-content:center; font-size:10px; cursor:pointer; margin-right:4px; color:var(--text); }
+    .icon-btn{ width:22px; height:22px; border-radius:8px; border:1px solid var(--line); background:#fdfcff; display:inline-flex; align-items:center; justify-content:center; font-size:10px; cursor:pointer; margin-right:4px; padding:0; font-family:inherit; color:var(--text); }
+    .icon-btn.reveal-email{ color:var(--muted); }
+    .icon-btn.reveal-email:hover{ color:var(--violet); border-color:var(--violet); }
+    .icon-btn.reveal-email[data-revealed="true"]{ color:var(--violet); background:var(--violet-bg); border-color:var(--violet-bg); }
     .editing-row{ background:var(--violet-bg) !important; }
 
     .btn{ border:none; border-radius:10px; height:34px; padding:0 15px; font-weight:700; font-size:12.5px; cursor:pointer; color:#fff; background:var(--dark); display:inline-flex; align-items:center; gap:6px; }
@@ -138,6 +146,12 @@
     .mini-select-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
     .mini-select-row .mini-label{ margin-top:0; }
     .mini-input, .mini-select{ width:100%; border-radius:9px; border:1px solid var(--line); background:#fff; padding:7px 9px; font-family:inherit; font-size:10.5px; color:var(--text); }
+
+    /* quick time-range presets, with Custom falling back to the calendar below */
+    .range-group{ display:flex; gap:5px; }
+    .range-pill{ flex:1; min-width:0; font-family:inherit; font-size:10px; font-weight:700; padding:7px 2px; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:background .15s ease, color .15s ease, border-color .15s ease; }
+    .range-pill:hover{ border-color:var(--violet); color:var(--violet); }
+    .range-pill.active{ background:var(--violet); border-color:var(--violet); color:#fff; }
 
     /* calendar date-range picker */
     .cal{ width:100%; border-radius:14px; padding:8px; background:#fff; border:1px solid var(--line); }
@@ -277,8 +291,8 @@
     <nav class="side-nav">
       <a class="active"><span class="ic">▦</span>Dashboard</a>
       <a><span class="ic">👤</span>Users<span class="badge" id="userCountBadge">—</span></a>
-      <a id="navAiLink"><span class="ic">✦</span>AI Summary<span class="badge" id="navAiBadge">—</span></a>
-      <a id="navHealthLink"><span class="ic">♥</span>Health<span class="badge" id="navHealthBadge"><span class="dot" id="navHealthDot"></span></span></a>
+      <a id="navAiLink"><span class="ic">✦&#xFE0E;</span>AI Summary<span class="badge" id="navAiBadge">—</span></a>
+      <a id="navHealthLink"><span class="ic">&#x2665;&#xFE0E;</span>Health<span class="badge" id="navHealthBadge"><span class="dot" id="navHealthDot"></span></span></a>
     </nav>
 
     <div class="qt-head"><span>Quick tools</span></div>
@@ -327,11 +341,16 @@
     </div>
 
     <div class="hero-frame">
-      <div class="hero">
+      <div class="hero" id="systemOverview">
         <div class="hero-row1">
-          <div><div class="eyebrow">✦ System Overview</div><h2 id="heroHeadline">Loading users…</h2></div>
+          <div class="ov-badge checking" id="ovBadge">…</div>
+          <div>
+            <div class="eyebrow">✦ System Overview</div>
+            <h2 id="heroHeadline">Checking status…</h2>
+            <div class="ov-sub" id="heroSub">Running health and log checks</div>
+          </div>
         </div>
-        <div class="bar-row"><div class="bar-track"><div class="bar-fill" id="heroBarFill" style="width:0%"></div></div><span class="pct" id="heroBarPct">—</span></div>
+        <ul class="ov-feed" id="ovFeed"></ul>
       </div>
     </div>
 
@@ -361,8 +380,15 @@
       <h4>✦ AI Log Summary</h4>
       <p class="sub">Pick a range, filters, then generate.</p>
 
-      <div class="cal" id="summaryCal"></div>
-      <div class="mini-range" id="summaryRangeReadout">Select a start and end date</div>
+      <div class="range-group" role="group" aria-label="Time range">
+        <button type="button" class="range-pill" data-mins="30">30m</button>
+        <button type="button" class="range-pill" data-mins="60">1h</button>
+        <button type="button" class="range-pill" data-mins="1440">24h</button>
+        <button type="button" class="range-pill" data-mins="10080">7d</button>
+        <button type="button" class="range-pill" data-mins="custom" id="rangeCustomBtn">Custom</button>
+      </div>
+      <div class="cal hidden" id="summaryCal"></div>
+      <div class="mini-range" id="summaryRangeReadout">Last 30 minutes</div>
 
       <div class="mini-select-row">
         <div>
@@ -459,6 +485,12 @@
   let editingUserName = null;
   let pendingEditId   = null;
 
+  // Standard password-field eye / eye-slash toggle icons (Feather Icons,
+  // MIT licensed): plain eye = hidden, click to reveal; eye-slash = currently
+  // revealed, click to hide again.
+  const EYE_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
   async function authFetch(path, opts = {}) {
     opts.credentials = 'include';
     opts.headers = { 'Content-Type': 'application/json' };
@@ -533,7 +565,7 @@
 
         tr.innerHTML = `
           <td><div class="u-cell"><div class="u-ava" style="background:${avatarColor(u.username||String(u.id))}">${initials}</div>${u.username}</div></td>
-          <td data-label="Email"><span id="email-display-${u.id}">${u.email}</span> <button class="reveal-lnk reveal-email" data-id="${u.id}">reveal</button></td>
+          <td data-label="Email"><span id="email-display-${u.id}" data-masked="${u.email}">${u.email}</span> <button class="icon-btn reveal-email" type="button" data-id="${u.id}" data-revealed="false" aria-label="Reveal email" title="Reveal email">${EYE_ICON}</button></td>
           <td data-label="Role"><span class="role-badge ${u.role === 'ADMIN' ? 'role-admin' : 'role-user'}">${u.role}</span></td>
           <td data-label="Actions"><span class="icon-btn edit-in-form" data-id="${u.id}">✎</span><span class="icon-btn delete-btn" data-id="${u.id}">🗑</span></td>`;
         tbody.appendChild(tr);
@@ -553,10 +585,60 @@
     document.getElementById('userCountBadge').textContent = total;
     document.getElementById('statAdmins').textContent = admins;
     document.getElementById('statPending').textContent = pending;
-    document.getElementById('heroHeadline').textContent = `${total} total users · ${admins} admin${admins===1?'':'s'}`;
-    const pct = total ? Math.round((admins/total)*100) : 0;
-    document.getElementById('heroBarFill').style.width = pct + '%';
-    document.getElementById('heroBarPct').textContent = pct + '% admin coverage';
+    ovTotalUsers = total;
+    ovAdmins = admins;
+    renderSystemOverview();
+  }
+
+  // System Overview hero: a calm, reassuring status readout instead of a raw
+  // data dump - combines the real health check and the last-30-minutes log
+  // signal (same data the AI Summary tile and nav badge use) into one plain
+  // headline, with the actual recent issues listed underneath if there are any.
+  let ovHealthUp = null, ovIssues = null, ovTopIssues = [], ovTotalUsers = null, ovAdmins = null, ovCheckedAt = null;
+
+  function renderSystemOverview(){
+    const badge = document.getElementById('ovBadge');
+    const headline = document.getElementById('heroHeadline');
+    const sub = document.getElementById('heroSub');
+    const feed = document.getElementById('ovFeed');
+
+    if (ovHealthUp === null || ovIssues === null) {
+      badge.className = 'ov-badge checking';
+      badge.textContent = '…';
+      headline.textContent = 'Checking status…';
+      sub.textContent = 'Running health and log checks';
+      feed.innerHTML = '';
+      return;
+    }
+
+    const allClear = ovHealthUp && ovIssues === 0;
+    badge.className = 'ov-badge ' + (allClear ? 'ok' : 'warn');
+    badge.textContent = allClear ? '✓' : '!';
+
+    if (!ovHealthUp) {
+      headline.textContent = 'Health check failed — app or database is down';
+    } else if (ovIssues > 0) {
+      headline.textContent = `${ovIssues} issue${ovIssues===1?'':'s'} in the last 30 minutes`;
+    } else {
+      headline.textContent = 'All clear — nothing needs attention';
+    }
+
+    const userBit = ovTotalUsers != null ? `${ovTotalUsers} user${ovTotalUsers===1?'':'s'} · ${ovAdmins} admin${ovAdmins===1?'':'s'}` : '';
+    sub.textContent = userBit + (ovCheckedAt ? ` · checked ${ovCheckedAt}` : '');
+
+    feed.innerHTML = '';
+    if (ovTopIssues.length > 0) {
+      ovTopIssues.slice(0, 3).forEach(issue => {
+        const li = document.createElement('li');
+        li.textContent = issue;
+        feed.appendChild(li);
+      });
+    } else {
+      const li = document.createElement('li');
+      li.className = 'empty';
+      li.textContent = 'No errors or warnings in the last 30 minutes.';
+      feed.appendChild(li);
+    }
   }
 
   function attachHandlers(cachedUsers) {
@@ -589,10 +671,27 @@
     document.querySelectorAll('.reveal-email').forEach(btn => {
       btn.onclick = async () => {
         const id = +btn.dataset.id;
+        const span = document.getElementById(`email-display-${id}`);
+
+        if (btn.dataset.revealed === 'true') {
+          span.textContent = span.dataset.masked;
+          btn.innerHTML = EYE_ICON;
+          btn.dataset.revealed = 'false';
+          btn.setAttribute('aria-label', 'Reveal email');
+          btn.setAttribute('title', 'Reveal email');
+          return;
+        }
+
         try {
-          const u = await authFetch(`/users/${id}`, { method: 'GET' });
-          document.getElementById(`email-display-${id}`).textContent = u.email;
-          btn.remove();
+          if (!span.dataset.real) {
+            const u = await authFetch(`/users/${id}`, { method: 'GET' });
+            span.dataset.real = u.email;
+          }
+          span.textContent = span.dataset.real;
+          btn.innerHTML = EYE_OFF_ICON;
+          btn.dataset.revealed = 'true';
+          btn.setAttribute('aria-label', 'Hide email');
+          btn.setAttribute('title', 'Hide email');
         } catch (err) {
           alert('Could not reveal email: ' + err.message);
         }
@@ -710,6 +809,10 @@
     // Down state is a notification: purple text on the nav link, no fill.
     const navLink = document.getElementById('navHealthLink');
     if (navLink) navLink.classList.toggle('has-notice', !allUp);
+
+    ovHealthUp = allUp;
+    ovCheckedAt = new Date().toLocaleTimeString();
+    renderSystemOverview();
   }
 
   async function loadHealthData() {
@@ -787,6 +890,10 @@
       // Issues present is a notification: purple text on the nav link, no fill.
       const navLink = document.getElementById('navAiLink');
       if (navLink) navLink.classList.toggle('has-notice', issues > 0);
+
+      ovIssues = issues;
+      ovTopIssues = res.topIssues || [];
+      renderSystemOverview();
     } catch (err) {
       console.error('Error loading AI summary tile stat:', err);
       const navBadge = document.getElementById('navAiBadge');
@@ -815,7 +922,9 @@
 
   // Date-range calendar for the AI Summary filter — tracks real Date objects,
   // not just decorative, so Generate Summary can send real ISO timestamps.
-  let summaryRangeStart = null, summaryRangeEnd = null;
+  // summaryRangeIsPreset distinguishes a quick preset (exact timestamps) from
+  // a custom calendar pick (whole-day granularity, end day inclusive).
+  let summaryRangeStart = null, summaryRangeEnd = null, summaryRangeIsPreset = true;
   (function buildCalendar(){
     const container = document.getElementById('summaryCal');
     const readout = document.getElementById('summaryRangeReadout');
@@ -853,6 +962,7 @@
           if (!summaryRangeStart || (summaryRangeStart && summaryRangeEnd)){ summaryRangeStart=d; summaryRangeEnd=null; }
           else if (d.getTime() < summaryRangeStart.getTime()){ summaryRangeEnd = summaryRangeStart; summaryRangeStart = d; }
           else { summaryRangeEnd = d; }
+          summaryRangeIsPreset = false;
           render();
           if (summaryRangeStart && summaryRangeEnd){
             readout.innerHTML = `<b>${summaryRangeStart.toLocaleDateString()}</b> → <b>${summaryRangeEnd.toLocaleDateString()}</b>`;
@@ -864,6 +974,54 @@
     }
     render();
   })();
+
+  // Quick time-range presets (30m / 1h / 24h / 7d), the common case for a
+  // log-summary dashboard — the custom calendar above only shows up when
+  // "Custom" is picked, instead of always eating panel space.
+  const RANGE_LABELS = { 30:'Last 30 minutes', 60:'Last hour', 1440:'Last 24 hours', 10080:'Last 7 days' };
+
+  function setActivePill(mins){
+    document.querySelectorAll('.range-pill').forEach(p=>{
+      p.classList.toggle('active', p.dataset.mins === String(mins));
+    });
+  }
+
+  function selectPresetRange(mins, { autoRun } = { autoRun: true }){
+    summaryRangeIsPreset = true;
+    const end = new Date();
+    const start = new Date(end.getTime() - mins * 60 * 1000);
+    summaryRangeStart = start;
+    summaryRangeEnd = end;
+
+    document.getElementById('summaryCal').classList.add('hidden');
+    document.getElementById('summaryRangeReadout').textContent = RANGE_LABELS[mins] || `Last ${mins} minutes`;
+    setActivePill(mins);
+
+    if (autoRun) {
+      const logLevel = document.getElementById('summaryLogLevel').value;
+      const actionType = document.getElementById('summaryActionType').value;
+      runSummaryQuery(start.toISOString(), end.toISOString(), logLevel, actionType);
+    }
+  }
+
+  document.querySelectorAll('.range-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const mins = pill.dataset.mins;
+      if (mins === 'custom') {
+        summaryRangeIsPreset = false;
+        setActivePill('custom');
+        document.getElementById('summaryCal').classList.remove('hidden');
+        document.getElementById('summaryRangeReadout').textContent = 'Select a start and end date';
+        return;
+      }
+      selectPresetRange(parseInt(mins, 10));
+    });
+  });
+
+  // Default to the last 30 minutes on load, without firing a request yet -
+  // /api/v1/logs/summarize can trigger a real OpenAI call, so only generate
+  // on an explicit click (a preset pill, the nav link, or Generate Summary).
+  selectPresetRange(30, { autoRun: false });
 
   // The backend's "summary" field is a single string: either the rule-based
   // fallback (blank-line-separated "Header:\n- bullet" blocks) or freeform
@@ -982,7 +1140,11 @@
     const actionType = document.getElementById('summaryActionType').value;
 
     const startTime = summaryRangeStart ? summaryRangeStart.toISOString() : null;
-    const endTime = summaryRangeEnd ? new Date(summaryRangeEnd.getTime() + 86399999).toISOString() : null; // include the full end day
+    // Presets are exact timestamps already; a custom calendar pick is whole-day
+    // granularity, so the end day needs to be made inclusive.
+    const endTime = !summaryRangeEnd ? null
+      : summaryRangeIsPreset ? summaryRangeEnd.toISOString()
+      : new Date(summaryRangeEnd.getTime() + 86399999).toISOString();
 
     runSummaryQuery(startTime, endTime, logLevel, actionType);
   });
@@ -1059,9 +1221,7 @@
     const panel = document.getElementById('aiPanel');
     if (isMobileNav()){ closeSideDrawer(); openRsideDrawer(); }
     flashAndScroll(panel);
-    const end = new Date();
-    const start = new Date(end.getTime() - 30 * 60 * 1000);
-    runSummaryQuery(start.toISOString(), end.toISOString(), '', '');
+    selectPresetRange(30);
   });
 
   // Health nav link: same destination as the Quick tools Health tile.
